@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-23 Model Validation Proof of Concept | Daniel S. Demoz</title>
+  <meta name="description" content="A simulated independent model validation under OSFI Guideline E-23: a credit default model, 11 graded findings, and an approval memo with conditions.">
+  <meta name="author" content="Daniel S. Demoz">
+  <meta name="theme-color" content="#172b38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kit/rai.css">
+  <style>
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stats .card b { display: block; font: 800 1.9rem Manrope, sans-serif; letter-spacing: -.03em; color: var(--navy); }
+    .stats .card span { color: var(--muted); font-size: .88rem; }
+    figure { margin: 0; } figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+    .scroll { overflow-x: auto; } table.t td:first-child { white-space: nowrap; font-weight: 700; }
+    .two { grid-template-columns: 1fr 1fr; align-items: start; }
+    .doc { text-decoration: none; } .doc h3 { color: var(--navy); } .doc p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .doc:hover { border-color: var(--copper); }
+    @media (max-width: 720px) { .scroll table.t { min-width: 640px; } }
+    @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="rai-top"><div class="wrap"><a href="https://danieldemoz.com/projects">← All projects</a><a href="https://github.com/DanielDemoz/e23-model-validation">Code on GitHub ↗</a></div></div>
+
+  <header class="rai-hero"><div class="wrap">
+    <p class="eyebrow">Independent Model Validation under OSFI E-23</p>
+    <h1>E-23 Model Validation Proof of Concept</h1>
+    <p class="lead">I reviewed a credit default model the way a bank's second-line validation team would, then wrote the findings and the approval memo. The exercise is simulated and uses public data.</p>
+    <div class="chips"><span class="chip status">Proof of concept</span><span class="chip">OSFI E-23 (2027)</span><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">30,000 public records</span></div>
+  </div></header>
+
+  <nav class="steps" aria-label="Page sections"><div class="wrap"><a href="#decision"><b>1</b>Decision</a><a href="#findings"><b>2</b>Findings</a><a href="#evidence"><b>3</b>Evidence</a><a href="#documents"><b>4</b>Documents</a><a href="#limits"><b>5</b>Limits</a></div></nav>
+
+  <main>
+    <section id="decision"><div class="wrap">
+      <h2>Decision</h2>
+      <p class="sub">Approve with conditions, for simulated use only. Production use is not approved.</p>
+      <div class="stats">
+        <div class="card"><b>0.7155</b><span>AUC on 7,500 test clients. One repayment field alone reaches 0.6897.</span></div>
+        <div class="card"><b>24%</b><span>of defaulters caught at the default 0.5 threshold.</span></div>
+        <div class="card"><b>49%</b><span>of defaulters found in the top 20 percent of scores.</span></div>
+        <div class="card"><b>11</b><span>findings: 2 high, 6 medium, 3 low.</span></div>
+      </div>
+      <p class="note info">Accuracy is 0.8096. Predicting "no default" for every client scores 0.7788, so accuracy alone says little about this model.</p>
+    </div></section>
+
+    <section id="findings"><div class="wrap">
+      <h2>Main findings</h2>
+      <p class="sub">Three low findings are in the full report.</p>
+      <div class="card scroll"><table class="t">
+        <thead><tr><th scope="col">ID</th><th scope="col">Grade</th><th scope="col">Finding</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>
+          <tr><td>H-1</td><td><span class="pill bad">High</span></td><td>Training data does not represent a current Canadian portfolio</td><td>Taiwan, 2005, no out-of-time test</td></tr>
+          <tr><td>H-2</td><td><span class="pill bad">High</span></td><td>Protected attributes are inputs with no legal or fairness review</td><td>Sex, age, education, marital status</td></tr>
+          <tr><td>M-1</td><td><span class="pill warn">Medium</span></td><td>Default threshold misses most defaulters</td><td>1,259 of 1,659 missed</td></tr>
+          <tr><td>M-2</td><td><span class="pill warn">Medium</span></td><td>Probabilities are not reliable</td><td>Calibration error 0.0509, up to 0.0796 in one decile</td></tr>
+          <tr><td>M-3</td><td><span class="pill warn">Medium</span></td><td>Undocumented codes affect scores</td><td>1.15% of records, above the proposed 1% limit</td></tr>
+          <tr><td>M-4</td><td><span class="pill warn">Medium</span></td><td>Sound clients aged 50 plus are falsely flagged more often</td><td>4.71% against 2.49% for ages 30 to 39</td></tr>
+          <tr><td>M-5</td><td><span class="pill warn">Medium</span></td><td>No plan for a downturn</td><td>Approval rate falls from 92.41% to 82.27% in a sensitivity test</td></tr>
+          <tr><td>M-6</td><td><span class="pill warn">Medium</span></td><td>Small gain over a single-field benchmark</td><td>AUC 0.7155 against 0.6897, different samples</td></tr>
+        </tbody></table></div>
+    </div></section>
+
+    <section id="evidence"><div class="wrap">
+      <h2>Evidence</h2>
+      <p class="sub">Approval means the model predicts no default. It is not a lending decision.</p>
+      <div class="grid two">
+        <figure class="card"><img src="calibration.png" alt="Calibration chart: predicted against observed default rate by decile. Observed default is flat near 12 to 15 percent for the lowest seven deciles." width="900" height="750" loading="lazy"><figcaption>The model understates risk in the safest and riskiest groups and overstates it in the middle.</figcaption></figure>
+        <figure class="card"><img src="roc_curve.png" alt="ROC curve for the model with an AUC of 0.7155, above the chance line." width="900" height="750" loading="lazy"><figcaption>The curve rises steeply, then flattens. The ranking is useful mainly for the highest scores.</figcaption></figure>
+      </div>
+      <figure class="card" style="margin-top:18px"><img src="fairness.png" alt="Approval rate by sex and by age band. Clients aged 50 plus have the lowest rate, 88 percent." width="1500" height="600" loading="lazy"><figcaption>Approval rates look close. The false positive rates in finding M-4 show the larger difference.</figcaption></figure>
+    </div></section>
+
+    <section id="documents"><div class="wrap">
+      <h2>The validation package</h2>
+      <p class="sub">Each document maps to E-23 principles.</p>
+      <div class="grid g3">
+        <a class="card doc" href="https://github.com/DanielDemoz/e23-model-validation/blob/main/documents/01-model-inventory-record.md"><p class="label">Principles 2.1, 2.2</p><h3>01 Model inventory record</h3><p>Use, owner, limits, and risk tier.</p></a>
+        <a class="card doc" href="https://github.com/DanielDemoz/e23-model-validation/blob/main/documents/02-data-quality-and-leakage.md"><p class="label">Principle 3.2</p><h3>02 Data quality and leakage</h3><p>19 checks with results and evidence.</p></a>
+        <a class="card doc" href="https://github.com/DanielDemoz/e23-model-validation/blob/main/documents/03-performance-evaluation.md"><p class="label">Principle 3.4</p><h3>03 Performance evaluation</h3><p>Ranking, thresholds, and calibration.</p></a>
+        <a class="card doc" href="https://github.com/DanielDemoz/e23-model-validation/blob/main/documents/04-fairness-and-explainability.md"><p class="label">Principles 3.2, 3.3</p><h3>04 Fairness and explainability</h3><p>Results by group and main drivers.</p></a>
+        <a class="card doc" href="https://github.com/DanielDemoz/e23-model-validation/blob/main/documents/05-monitoring-and-change-control.md"><p class="label">Principles 3.5, 3.6</p><h3>05 Monitoring and change control</h3><p>Limits, triggers, and retirement.</p></a>
+        <a class="card doc" href="https://github.com/DanielDemoz/e23-model-validation/blob/main/documents/06-independent-validation-report.md"><p class="label">Principle 3.4</p><h3>06 Independent validation report</h3><p>All 11 findings with remediation.</p></a>
+        <a class="card doc" href="https://github.com/DanielDemoz/e23-model-validation/blob/main/documents/07-model-approval-memo.md"><p class="label">Principle 2.3</p><h3>07 Model approval memo</h3><p>The decision and nine conditions.</p></a>
+      </div>
+    </div></section>
+
+    <section id="limits"><div class="wrap">
+      <h2>Limits</h2>
+      <div class="card"><ul>
+        <li>The independence is simulated. The model and its review were prepared in the same project.</li>
+        <li>The data is from Taiwan in 2005. None of the results apply to a real portfolio.</li>
+        <li>The test set is a random split of the same data, with no later period to test on.</li>
+        <li>The E-23 mapping is at principle level. It is not a compliance assessment, and OSFI has not reviewed this project.</li>
+      </ul>
+      <p style="margin:0">Data: Yeh, I. (2009). <em>Default of Credit Card Clients</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C55S3H">doi.org/10.24432/C55S3H</a>. CC BY 4.0.</p></div>
+    </div></section>
+  </main>
+
+  <footer class="rai-foot"><div class="wrap"><span>© 2026 Daniel S. Demoz</span><span><a href="https://danieldemoz.com">danieldemoz.com</a> · <a href="https://github.com/DanielDemoz">GitHub</a></span></div></footer>
+</body>
+</html>

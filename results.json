@@ -1,0 +1,392 @@
+{
+  "dataset": {
+    "name": "UCI Default of Credit Card Clients (Yeh and Lien, 2009)",
+    "source_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "description": "30,000 credit card clients in Taiwan, billing and payment history April to September 2005, target is default payment in the following month.",
+    "simulated_exercise": true
+  },
+  "data_quality": {
+    "rows": 30000,
+    "columns": 25,
+    "missing_cells_total": 0,
+    "duplicate_ids": 0,
+    "duplicate_rows_excluding_id": 35,
+    "target_rate": 0.2212,
+    "target_counts": {
+      "0": 23364,
+      "1": 6636
+    },
+    "education_codes_observed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "education_undocumented_codes": {
+      "5": 280,
+      "6": 51,
+      "0": 14
+    },
+    "marriage_codes_observed": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "marriage_undocumented_codes": {
+      "0": 54
+    },
+    "pay_status_codes_observed": [
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "limit_bal_min": 10000.0,
+    "limit_bal_max": 1000000.0,
+    "age_min": 21,
+    "age_max": 79,
+    "negative_bill_amount_rows": 1930
+  },
+  "split": {
+    "train_rows": 22500,
+    "test_rows": 7500,
+    "train_default_rate": 0.2212,
+    "test_default_rate": 0.2212,
+    "random_state": 42,
+    "stratified": true
+  },
+  "leakage": {
+    "max_abs_correlation_with_target": {
+      "feature": "PAY_0",
+      "value": 0.3248
+    },
+    "strongest_single_feature_auc": {
+      "feature": "PAY_0",
+      "auc": 0.6897
+    },
+    "exact_feature_row_overlap_test_in_train": 21,
+    "id_in_features": false
+  },
+  "performance": {
+    "threshold": 0.5,
+    "auc": 0.7155,
+    "accuracy": 0.8096,
+    "precision": 0.703,
+    "recall": 0.2411,
+    "specificity": 0.9711,
+    "brier_score": 0.1456,
+    "confusion_matrix": {
+      "tp": 400,
+      "fp": 169,
+      "fn": 1259,
+      "tn": 5672
+    },
+    "predicted_default_rate": 0.0759,
+    "majority_class_baseline_accuracy": 0.7788,
+    "calibration_deciles": [
+      {
+        "decile": 1,
+        "n": 750,
+        "mean_predicted": 0.0443,
+        "observed_rate": 0.1213
+      },
+      {
+        "decile": 2,
+        "n": 750,
+        "mean_predicted": 0.0853,
+        "observed_rate": 0.12
+      },
+      {
+        "decile": 3,
+        "n": 750,
+        "mean_predicted": 0.1179,
+        "observed_rate": 0.1347
+      },
+      {
+        "decile": 4,
+        "n": 750,
+        "mean_predicted": 0.1485,
+        "observed_rate": 0.148
+      },
+      {
+        "decile": 5,
+        "n": 750,
+        "mean_predicted": 0.1806,
+        "observed_rate": 0.124
+      },
+      {
+        "decile": 6,
+        "n": 750,
+        "mean_predicted": 0.2056,
+        "observed_rate": 0.128
+      },
+      {
+        "decile": 7,
+        "n": 750,
+        "mean_predicted": 0.2296,
+        "observed_rate": 0.1533
+      },
+      {
+        "decile": 8,
+        "n": 750,
+        "mean_predicted": 0.2608,
+        "observed_rate": 0.2093
+      },
+      {
+        "decile": 9,
+        "n": 750,
+        "mean_predicted": 0.3646,
+        "observed_rate": 0.4027
+      },
+      {
+        "decile": 10,
+        "n": 750,
+        "mean_predicted": 0.5911,
+        "observed_rate": 0.6707
+      }
+    ],
+    "expected_calibration_error": 0.0509,
+    "threshold_sensitivity": [
+      {
+        "threshold": 0.3,
+        "approval_rate": 0.8168,
+        "recall": 0.4653,
+        "precision": 0.5619
+      },
+      {
+        "threshold": 0.4,
+        "approval_rate": 0.8668,
+        "recall": 0.3803,
+        "precision": 0.6316
+      },
+      {
+        "threshold": 0.5,
+        "approval_rate": 0.9241,
+        "recall": 0.2411,
+        "precision": 0.703
+      },
+      {
+        "threshold": 0.6,
+        "approval_rate": 0.9621,
+        "recall": 0.129,
+        "precision": 0.7535
+      }
+    ]
+  },
+  "fairness": {
+    "sex": {
+      "groups": {
+        "male": {
+          "n": 2983,
+          "actual_default_rate": 0.2353,
+          "approval_rate": 0.9108,
+          "true_positive_rate": 0.2564,
+          "false_positive_rate": 0.0377
+        },
+        "female": {
+          "n": 4517,
+          "actual_default_rate": 0.2119,
+          "approval_rate": 0.9329,
+          "true_positive_rate": 0.2299,
+          "false_positive_rate": 0.0233
+        }
+      },
+      "approval_rate_max_gap": 0.0221,
+      "approval_rate_min_max_ratio": 0.9763,
+      "equal_opportunity_max_gap": 0.0265
+    },
+    "age_band": {
+      "groups": {
+        "under 30": {
+          "n": 2380,
+          "actual_default_rate": 0.2265,
+          "approval_rate": 0.9277,
+          "true_positive_rate": 0.2263,
+          "false_positive_rate": 0.0272
+        },
+        "30 to 39": {
+          "n": 2769,
+          "actual_default_rate": 0.2012,
+          "approval_rate": 0.9361,
+          "true_positive_rate": 0.219,
+          "false_positive_rate": 0.0249
+        },
+        "40 to 49": {
+          "n": 1641,
+          "actual_default_rate": 0.234,
+          "approval_rate": 0.9159,
+          "true_positive_rate": 0.2578,
+          "false_positive_rate": 0.031
+        },
+        "50 plus": {
+          "n": 710,
+          "actual_default_rate": 0.2521,
+          "approval_rate": 0.8845,
+          "true_positive_rate": 0.3184,
+          "false_positive_rate": 0.0471
+        }
+      },
+      "approval_rate_max_gap": 0.0516,
+      "approval_rate_min_max_ratio": 0.9449,
+      "equal_opportunity_max_gap": 0.0994
+    },
+    "education": {
+      "groups": {
+        "graduate school": {
+          "n": 2654,
+          "actual_default_rate": 0.1884,
+          "approval_rate": 0.942,
+          "true_positive_rate": 0.222,
+          "false_positive_rate": 0.02
+        },
+        "university": {
+          "n": 3494,
+          "actual_default_rate": 0.239,
+          "approval_rate": 0.9113,
+          "true_positive_rate": 0.2623,
+          "false_positive_rate": 0.0342
+        },
+        "high school": {
+          "n": 1256,
+          "actual_default_rate": 0.2532,
+          "approval_rate": 0.9164,
+          "true_positive_rate": 0.2201,
+          "false_positive_rate": 0.0373
+        },
+        "others documented": {
+          "n": 29,
+          "actual_default_rate": 0.069,
+          "approval_rate": 1.0,
+          "true_positive_rate": 0.0,
+          "false_positive_rate": 0.0
+        }
+      },
+      "approval_rate_max_gap": 0.0887,
+      "approval_rate_min_max_ratio": 0.9113,
+      "equal_opportunity_max_gap": 0.2623
+    },
+    "marriage": {
+      "groups": {
+        "married": {
+          "n": 3437,
+          "actual_default_rate": 0.2406,
+          "approval_rate": 0.911,
+          "true_positive_rate": 0.2733,
+          "false_positive_rate": 0.0307
+        },
+        "single": {
+          "n": 3967,
+          "actual_default_rate": 0.2052,
+          "approval_rate": 0.9352,
+          "true_positive_rate": 0.2101,
+          "false_positive_rate": 0.0273
+        },
+        "others documented": {
+          "n": 88,
+          "actual_default_rate": 0.2045,
+          "approval_rate": 0.9318,
+          "true_positive_rate": 0.1667,
+          "false_positive_rate": 0.0429
+        }
+      },
+      "approval_rate_max_gap": 0.0242,
+      "approval_rate_min_max_ratio": 0.9741,
+      "equal_opportunity_max_gap": 0.1066
+    }
+  },
+  "coefficients_standardized": {
+    "PAY_0": 0.6493,
+    "BILL_AMT1": -0.3141,
+    "PAY_AMT2": -0.2178,
+    "PAY_AMT1": -0.1815,
+    "LIMIT_BAL": -0.1235,
+    "BILL_AMT3": 0.1059,
+    "PAY_2": 0.1017,
+    "EDUCATION": -0.0978,
+    "PAY_3": 0.0975,
+    "MARRIAGE": -0.0722,
+    "AGE": 0.0709,
+    "SEX": -0.0545,
+    "PAY_AMT4": -0.0509,
+    "BILL_AMT5": 0.0498,
+    "PAY_4": 0.049,
+    "BILL_AMT2": 0.0368,
+    "PAY_AMT6": -0.0367,
+    "PAY_AMT5": -0.0237,
+    "PAY_AMT3": -0.0204,
+    "PAY_6": 0.0162,
+    "PAY_5": 0.0123,
+    "BILL_AMT4": 0.0113,
+    "BILL_AMT6": -0.0028
+  },
+  "top_drivers": [
+    {
+      "feature": "PAY_0",
+      "coefficient": 0.6493,
+      "odds_ratio_per_sd": 1.9142
+    },
+    {
+      "feature": "BILL_AMT1",
+      "coefficient": -0.3141,
+      "odds_ratio_per_sd": 0.7305
+    },
+    {
+      "feature": "PAY_AMT2",
+      "coefficient": -0.2178,
+      "odds_ratio_per_sd": 0.8043
+    },
+    {
+      "feature": "PAY_AMT1",
+      "coefficient": -0.1815,
+      "odds_ratio_per_sd": 0.8341
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "coefficient": -0.1235,
+      "odds_ratio_per_sd": 0.8838
+    },
+    {
+      "feature": "BILL_AMT3",
+      "coefficient": 0.1059,
+      "odds_ratio_per_sd": 1.1117
+    },
+    {
+      "feature": "PAY_2",
+      "coefficient": 0.1017,
+      "odds_ratio_per_sd": 1.107
+    },
+    {
+      "feature": "EDUCATION",
+      "coefficient": -0.0978,
+      "odds_ratio_per_sd": 0.9069
+    }
+  ],
+  "drift": {
+    "score_psi_train_vs_test": 0.0011,
+    "feature_psi_train_vs_test": {
+      "LIMIT_BAL": 0.0013,
+      "AGE": 0.0018,
+      "PAY_0": 0.0003,
+      "BILL_AMT1": 0.0014
+    },
+    "simulated_downturn": {
+      "description": "Every test client's repayment delay worsened by one month on all six PAY fields, then rescored.",
+      "score_psi_vs_test": 1.0283,
+      "mean_score_before": 0.2228,
+      "mean_score_after": 0.3645,
+      "approval_rate_before": 0.9241,
+      "approval_rate_after": 0.8227
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "ranking": {
+    "top_10_percent_capture": 0.3032,
+    "top_20_percent_capture": 0.4852,
+    "top_30_percent_capture": 0.5799,
+    "top_decile_lift": 3.03,
+    "observed_rate_range_deciles_1_to_7": [
+      0.12,
+      0.1533
+    ]
+  },
+  "calibration_gap_by_decile": {
+    "1": -0.077,
+    "2": -0.0347,
+    "3": -0.0168,
+    "4": 0.0005,
+    "5": 0.0566,
+    "6": 0.0776,
+    "7": 0.0763,
+    "8": 0.0515,
+    "9": -0.0381,
+    "10": -0.0796
+  },
+  "benchmark": {
+    "model_auc_test": 0.7155,
+    "pay_0_auc_full_file": 0.6897,
+    "difference": 0.0258,
+    "model_auc_standard_error": 0.0077
+  },
+  "fairness": {
+    "sex": {
+      "groups": {
+        "male": {
+          "defaulters": 702,
+          "caught": 180,
+          "non_defaulters": 2281,
+          "false_flags": 86,
+          "false_positive_rate_ci95": [
+            0.0306,
+            0.0463
+          ]
+        },
+        "female": {
+          "defaulters": 957,
+          "caught": 220,
+          "non_defaulters": 3560,
+          "false_flags": 83,
+          "false_positive_rate_ci95": [
+            0.0188,
+            0.0288
+          ]
+        }
+      },
+      "test_clients_not_in_table": 0
+    },
+    "age_band": {
+      "groups": {
+        "under 30": {
+          "defaulters": 539,
+          "caught": 122,
+          "non_defaulters": 1841,
+          "false_flags": 50,
+          "false_positive_rate_ci95": [
+            0.0207,
+            0.0356
+          ]
+        },
+        "30 to 39": {
+          "defaulters": 557,
+          "caught": 122,
+          "non_defaulters": 2212,
+          "false_flags": 55,
+          "false_positive_rate_ci95": [
+            0.0192,
+            0.0322
+          ]
+        },
+        "40 to 49": {
+          "defaulters": 384,
+          "caught": 99,
+          "non_defaulters": 1257,
+          "false_flags": 39,
+          "false_positive_rate_ci95": [
+            0.0228,
+            0.0421
+          ]
+        },
+        "50 plus": {
+          "defaulters": 179,
+          "caught": 57,
+          "non_defaulters": 531,
+          "false_flags": 25,
+          "false_positive_rate_ci95": [
+            0.0321,
+            0.0686
+          ]
+        }
+      },
+      "test_clients_not_in_table": 0
+    },
+    "education": {
+      "groups": {
+        "graduate school": {
+          "defaulters": 500,
+          "caught": 111,
+          "non_defaulters": 2154,
+          "false_flags": 43,
+          "false_positive_rate_ci95": [
+            0.0149,
+            0.0268
+          ]
+        },
+        "university": {
+          "defaulters": 835,
+          "caught": 219,
+          "non_defaulters": 2659,
+          "false_flags": 91,
+          "false_positive_rate_ci95": [
+            0.028,
+            0.0418
+          ]
+        },
+        "high school": {
+          "defaulters": 318,
+          "caught": 70,
+          "non_defaulters": 938,
+          "false_flags": 35,
+          "false_positive_rate_ci95": [
+            0.027,
+            0.0515
+          ]
+        },
+        "others documented": {
+          "defaulters": 2,
+          "caught": 0,
+          "non_defaulters": 27,
+          "false_flags": 0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.1246
+          ]
+        }
+      },
+      "test_clients_not_in_table": 67
+    },
+    "marriage": {
+      "groups": {
+        "married": {
+          "defaulters": 827,
+          "caught": 226,
+          "non_defaulters": 2610,
+          "false_flags": 80,
+          "false_positive_rate_ci95": [
+            0.0247,
+            0.038
+          ]
+        },
+        "single": {
+          "defaulters": 814,
+          "caught": 171,
+          "non_defaulters": 3153,
+          "false_flags": 86,
+          "false_positive_rate_ci95": [
+            0.0221,
+            0.0336
+          ]
+        },
+        "others documented": {
+          "defaulters": 18,
+          "caught": 3,
+          "non_defaulters": 70,
+          "false_flags": 3,
+          "false_positive_rate_ci95": [
+            0.0147,
+            0.1186
+          ]
+        }
+      },
+      "test_clients_not_in_table": 8
+    },
+    "age_false_positive_ratio": 1.89,
+    "age_false_positive_z": 2.73,
+    "sex_false_positive_ratio": 1.62,
+    "married_vs_single_true_positive_gap": 0.0632
+  },
+  "undocumented_codes": {
+    "education_records": 345,
+    "education_percent": 1.15,
+    "marriage_records": 54,
+    "marriage_percent": 0.18
+  }
+}
